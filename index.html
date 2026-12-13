@@ -1,0 +1,276 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Production Delay Prevention Checklist - Factory Intelligence&lt;/title&gt;
+&lt;style&gt;
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1a1a2e;line-height:1.6;background:#f8f9fa}
+:root{--navy:#0a1628;--navy-light:#132238;--teal:#00b4d8;--teal-dark:#0096b7;--white:#fff;--off-white:#f8f9fa;--success:#28a745;--danger:#dc3545}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:var(--white);padding:80px 20px 60px;text-align:center}
+.hero h1{font-size:2.4rem;max-width:800px;margin:0 auto 20px;line-height:1.2}
+.hero .subtitle{font-size:1.15rem;color:#a0b4c8;max-width:700px;margin:0 auto 15px}
+.hero .badge{display:inline-block;background:var(--teal);color:var(--navy);padding:8px 20px;border-radius:30px;font-weight:700;font-size:.9rem;margin-bottom:20px}
+.cta-btn{display:inline-block;background:var(--teal);color:var(--navy);padding:16px 40px;border:none;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;text-decoration:none;transition:background .3s}
+.cta-btn:hover{background:var(--teal-dark)}
+section{padding:50px 20px}
+.container{max-width:900px;margin:0 auto}
+h2{font-size:1.7rem;margin-bottom:25px;color:var(--navy)}
+h3{font-size:1.2rem;color:var(--navy)}
+.checklist-section{background:var(--off-white)}
+.group{margin-bottom:25px}
+.group-header{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--white);border-radius:8px;border-left:4px solid var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:10px}
+.group-header h3{margin:0}
+.question-card{background:var(--white);padding:18px 20px;border-radius:8px;margin:8px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;transition:border-left .2s}
+.question-card.answered{border-left:3px solid var(--teal)}
+.question-text{flex:1;min-width:200px;font-size:.95rem}
+.btn-group{display:flex;gap:8px}
+.btn-yes,.btn-no{padding:8px 24px;border:2px solid #ddd;border-radius:6px;cursor:pointer;font-weight:600;background:var(--white);transition:all .2s;font-size:.9rem}
+.btn-yes:hover,.btn-yes.active{background:var(--success);color:var(--white);border-color:var(--success)}
+.btn-no:hover,.btn-no.active{background:var(--danger);color:var(--white);border-color:var(--danger)}
+.progress-container{margin:20px 0}
+.progress-bar{height:12px;background:#e0e0e0;border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;background:var(--teal);transition:width .3s;border-radius:6px;width:0%}
+.progress-text{text-align:center;margin-top:8px;font-weight:600;color:#6c757d}
+.action-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;justify-content:center}
+.action-btn{padding:12px 24px;border:none;border-radius:6px;cursor:pointer;font-weight:600;font-size:.95rem;transition:all .2s}
+.action-btn.calculate{background:var(--teal);color:var(--navy)}
+.action-btn.calculate:hover{background:var(--teal-dark)}
+.action-btn.reset{background:#6c757d;color:var(--white)}
+.action-btn.reset:hover{background:#5a6268}
+.action-btn.print{background:var(--navy);color:var(--white)}
+.action-btn.print:hover{background:var(--navy-light)}
+.action-btn.copy{background:#17a2b8;color:var(--white)}
+.action-btn.copy:hover{background:#138496}
+.results{display:none;text-align:center;padding:30px;background:var(--white);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);margin:20px 0}
+.results.show{display:block}
+.score-display{font-size:3rem;font-weight:800;color:var(--teal)}
+.score-label{font-size:1.1rem;margin-top:10px;padding:10px 20px;border-radius:8px;display:inline-block}
+.score-good{background:#d4edda;color:#155724}
+.score-medium{background:#fff3cd;color:#856404}
+.score-low{background:#f8d7da;color:#721c24}
+.warning-section{background:var(--white)}
+.warning-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.warning-card{background:var(--off-white);padding:25px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.06);border-top:4px solid #dc3545}
+.warning-card .icon{font-size:2rem;margin-bottom:10px}
+.warning-card h4{color:var(--navy);margin-bottom:8px;font-size:1.05rem}
+.warning-card p{color:#6c757d;font-size:.88rem}
+.ai-section{background:var(--off-white)}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.ai-card{background:var(--white);padding:25px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.06);border-top:4px solid var(--teal)}
+.ai-card .icon{font-size:2rem;margin-bottom:10px}
+.ai-card h4{color:var(--navy);margin-bottom:8px;font-size:1.05rem}
+.ai-card p{color:#6c757d;font-size:.88rem}
+.ai-disclaimer{background:#e8f4f8;padding:20px;border-radius:8px;margin-top:25px;border-left:4px solid var(--teal);font-size:.93rem;color:#1a1a2e}
+.final-cta{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:var(--white);text-align:center;padding:60px 20px}
+.final-cta h2{color:var(--white)}
+.final-cta p{color:#a0b4c8;margin-bottom:25px;font-size:1.05rem}
+footer{background:var(--navy);color:#6c8aa0;text-align:center;padding:20px;font-size:.9rem;border-top:1px solid #1a3050}
+.assessment-note{background:#fff3cd;padding:15px 20px;border-radius:8px;border-left:4px solid #ffc107;margin:20px 0;font-size:.93rem;color:#1a1a2e}
+.error-msg{color:var(--danger);text-align:center;font-weight:600;margin:10px 0;display:none}
+@media(max-width:600px){.hero h1{font-size:1.5rem}.hero .subtitle{font-size:.95rem}.question-card{flex-direction:column;align-items:flex-start}.btn-group{width:100%;justify-content:flex-start}.action-buttons{flex-direction:column}.action-btn{width:100%}}
+@media print{.hero,.final-cta,footer{background:#fff!important;color:#000!important}.cta-btn,.action-buttons,.hero .badge{display:none!important}.hero h1,.final-cta h2{color:#000!important}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section class="hero"&gt;
+&lt;div class="container"&gt;
+&lt;span class="badge"&gt;Free 15-Point Factory Readiness Assessment&lt;/span&gt;
+&lt;h1&gt;Prevent production delays before they become lost deliveries&lt;/h1&gt;
+&lt;p class="subtitle"&gt;A structured self-assessment tool designed for small and medium manufacturing owners. Identify operational gaps in planning, manpower, inventory, and communication before they cause delays.&lt;/p&gt;
+&lt;a href="#checklist" class="cta-btn" onclick="document.getElementById('checklist').scrollIntoView({behavior:'smooth'});return false;"&gt;Start Assessment&lt;/a&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="checklist-section" id="checklist"&gt;
+&lt;div class="container"&gt;
+&lt;h2&gt;Production Delay Prevention Checklist&lt;/h2&gt;
+&lt;div class="assessment-note"&gt;&lt;strong&gt;Note:&lt;/strong&gt; This is a self-assessment tool based on common manufacturing practices. It is not a statistically validated predictive model. Results indicate areas for review, not guaranteed outcomes.&lt;/div&gt;
+&lt;div class="progress-container"&gt;
+&lt;div class="progress-bar"&gt;&lt;div class="progress-fill" id="progressFill"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="progress-text" id="progressText"&gt;0 of 15 questions answered&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class="error-msg" id="errorMsg"&gt;Please answer all 15 questions before calculating your score.&lt;/p&gt;
+
+&lt;div class="group"&gt;
+&lt;div class="group-header"&gt;&lt;h3&gt;1. Production Planning&lt;/h3&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="1"&gt;&lt;span class="question-text"&gt;1. Are production targets clearly defined and communicated to the team?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(1,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(1,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="2"&gt;&lt;span class="question-text"&gt;2. Are schedules shared with all relevant teams before production begins?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(2,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(2,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="3"&gt;&lt;span class="question-text"&gt;3. Are drawings, specifications, and approvals available before production starts?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(3,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(3,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="4"&gt;&lt;span class="question-text"&gt;4. Are cross-department dependencies coordinated before scheduled production?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(4,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(4,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="group"&gt;
+&lt;div class="group-header"&gt;&lt;h3&gt;2. Manpower &amp;amp; Machinery&lt;/h3&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="5"&gt;&lt;span class="question-text"&gt;5. Is adequate manpower available for each production shift?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(5,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(5,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="6"&gt;&lt;span class="question-text"&gt;6. Are critical machines regularly maintained on schedule?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(6,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(6,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="7"&gt;&lt;span class="question-text"&gt;7. Are breakdowns and downtime events recorded and analyzed?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(7,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(7,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="8"&gt;&lt;span class="question-text"&gt;8. Is there a backup plan or equipment for critical production assets?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(8,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(8,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="group"&gt;
+&lt;div class="group-header"&gt;&lt;h3&gt;3. Inventory &amp;amp; Procurement&lt;/h3&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="9"&gt;&lt;span class="question-text"&gt;9. Are critical materials available before scheduled production?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(9,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(9,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="10"&gt;&lt;span class="question-text"&gt;10. Are minimum stock levels defined and monitored for key materials?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(10,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(10,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="11"&gt;&lt;span class="question-text"&gt;11. Are purchase orders and supplier delivery dates tracked systematically?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(11,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(11,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="group"&gt;
+&lt;div class="group-header"&gt;&lt;h3&gt;4. Monitoring &amp;amp; Communication&lt;/h3&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="12"&gt;&lt;span class="question-text"&gt;12. Is actual vs. planned production reviewed daily?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(12,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(12,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="13"&gt;&lt;span class="question-text"&gt;13. Are bottlenecks escalated promptly to decision-makers?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(13,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(13,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="14"&gt;&lt;span class="question-text"&gt;14. Are shift handover reports maintained consistently?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(14,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(14,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="question-card" data-q="15"&gt;&lt;span class="question-text"&gt;15. Does every major delay have an accountable owner and a closure date?&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button class="btn-yes" onclick="answer(15,true)"&gt;Yes&lt;/button&gt;&lt;button class="btn-no" onclick="answer(15,false)"&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="action-buttons"&gt;
+&lt;button class="action-btn calculate" onclick="calculateScore()"&gt;Calculate Score&lt;/button&gt;
+&lt;button class="action-btn reset" onclick="resetAssessment()"&gt;Reset&lt;/button&gt;
+&lt;button class="action-btn print" onclick="window.print()"&gt;Print / Save PDF&lt;/button&gt;
+&lt;button class="action-btn copy" onclick="copySummary()"&gt;Copy Summary&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="results" id="results"&gt;
+&lt;div class="score-display" id="scoreDisplay"&gt;&lt;/div&gt;
+&lt;div class="score-label" id="scoreLabel"&gt;&lt;/div&gt;
+&lt;p style="margin-top:15px;color:#6c757d;font-size:.9rem" id="scoreDetail"&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="warning-section"&gt;
+&lt;div class="container"&gt;
+&lt;h2&gt;Common Warning Signs of Production Delays&lt;/h2&gt;
+&lt;div class="warning-grid"&gt;
+&lt;div class="warning-card"&gt;&lt;div class="icon"&gt;&amp;#9888;&amp;#65039;&lt;/div&gt;&lt;h4&gt;Repeated Machine Breakdowns&lt;/h4&gt;&lt;p&gt;Frequent unplanned downtime on critical equipment often signals inadequate maintenance scheduling or aging infrastructure that needs attention.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="warning-card"&gt;&lt;div class="icon"&gt;&amp;#9888;&amp;#65039;&lt;/div&gt;&lt;h4&gt;Raw Material Shortages&lt;/h4&gt;&lt;p&gt;Recurring shortages of essential raw materials indicate gaps in inventory planning, supplier management, or demand forecasting processes.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="warning-card"&gt;&lt;div class="icon"&gt;&amp;#9888;&amp;#65039;&lt;/div&gt;&lt;h4&gt;Frequent Schedule Changes&lt;/h4&gt;&lt;p&gt;Last-minute changes to production schedules disrupt workflow, increase waste, and often point to poor upstream planning or communication.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="warning-card"&gt;&lt;div class="icon"&gt;&amp;#9888;&amp;#65039;&lt;/div&gt;&lt;h4&gt;Pending Approvals&lt;/h4&gt;&lt;p&gt;Unresolved drawing approvals, specification sign-offs, or quality certifications can halt production and cause cascading delivery delays.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="warning-card"&gt;&lt;div class="icon"&gt;&amp;#9888;&amp;#65039;&lt;/div&gt;&lt;h4&gt;Late Reporting / No Accountable Action Owner&lt;/h4&gt;&lt;p&gt;When delays are reported late and no one is assigned responsibility for resolution, issues persist and repeat across production cycles.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="ai-section"&gt;
+&lt;div class="container"&gt;
+&lt;h2&gt;AI Opportunities for Production Delay Prevention&lt;/h2&gt;
+&lt;div class="ai-grid"&gt;
+&lt;div class="ai-card"&gt;&lt;div class="icon"&gt;&amp;#128276;&lt;/div&gt;&lt;h4&gt;Production Delay Alerts&lt;/h4&gt;&lt;p&gt;Automated alerts when actual production deviates from planned schedules, enabling early intervention before delays compound.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ai-card"&gt;&lt;div class="icon"&gt;&amp;#128202;&lt;/div&gt;&lt;h4&gt;Production Dashboards&lt;/h4&gt;&lt;p&gt;Real-time visualization of production metrics, helping managers identify bottlenecks and make informed scheduling decisions.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ai-card"&gt;&lt;div class="icon"&gt;&amp;#128230;&lt;/div&gt;&lt;h4&gt;Inventory Alerts&lt;/h4&gt;&lt;p&gt;Automated notifications when stock levels approach minimum thresholds, preventing material shortages from disrupting production.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ai-card"&gt;&lt;div class="icon"&gt;&amp;#128196;&lt;/div&gt;&lt;h4&gt;Automated Daily Reports&lt;/h4&gt;&lt;p&gt;Structured daily production summaries that reduce manual reporting effort and ensure consistent communication across shifts.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ai-disclaimer"&gt;&lt;strong&gt;Important:&lt;/strong&gt; AI tools support decision-making by providing data-driven insights and recommendations. The effectiveness of any AI solution depends on the quality of your existing data, processes, and infrastructure. No guaranteed savings or specific outcomes are claimed. AI supplements human judgment — it does not replace it.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="final-cta"&gt;
+&lt;div class="container"&gt;
+&lt;h2&gt;Ready to Reduce Your Production Delays?&lt;/h2&gt;
+&lt;p&gt;Get a personalized evaluation of your factory's automation readiness with our free consultation.&lt;/p&gt;
+&lt;a href="mailto:?subject=Factory%20Automation%20Assessment" class="cta-btn"&gt;Request a Free 20-Minute Factory Automation Assessment&lt;/a&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;footer&gt;
+&lt;p&gt;Factory Intelligence | Production Delay Prevention&lt;/p&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+var answers={};
+var questions=[
+'Are production targets clearly defined and communicated to the team?',
+'Are schedules shared with all relevant teams before production begins?',
+'Are drawings, specifications, and approvals available before production starts?',
+'Are cross-department dependencies coordinated before scheduled production?',
+'Is adequate manpower available for each production shift?',
+'Are critical machines regularly maintained on schedule?',
+'Are breakdowns and downtime events recorded and analyzed?',
+'Is there a backup plan or equipment for critical production assets?',
+'Are critical materials available before scheduled production?',
+'Are minimum stock levels defined and monitored for key materials?',
+'Are purchase orders and supplier delivery dates tracked systematically?',
+'Is actual vs. planned production reviewed daily?',
+'Are bottlenecks escalated promptly to decision-makers?',
+'Are shift handover reports maintained consistently?',
+'Does every major delay have an accountable owner and a closure date?'
+];
+function answer(q,val){
+answers[q]=val;
+var card=document.querySelector('[data-q="'+q+'"]');
+var yesBtn=card.querySelector('.btn-yes');
+var noBtn=card.querySelector('.btn-no');
+yesBtn.classList.toggle('active',val===true);
+noBtn.classList.toggle('active',val===false);
+card.classList.add('answered');
+updateProgress();
+document.getElementById('results').classList.remove('show');
+document.getElementById('errorMsg').style.display='none';
+}
+function updateProgress(){
+var count=Object.keys(answers).length;
+var pct=(count/15)*100;
+document.getElementById('progressFill').style.width=pct+'%';
+document.getElementById('progressText').textContent=count+' of 15 questions answered';
+}
+function calculateScore(){
+var count=Object.keys(answers).length;
+if(count&lt;15){
+document.getElementById('errorMsg').style.display='block';
+return;
+}
+var yesCount=0;
+for(var i=1;i&lt;=15;i++){if(answers[i]===true)yesCount++;}
+var pct=Math.round((yesCount/15)*100);
+var display=document.getElementById('scoreDisplay');
+var label=document.getElementById('scoreLabel');
+var detail=document.getElementById('scoreDetail');
+display.textContent=yesCount+'/15 ('+pct+'%)';
+label.className='score-label';
+if(pct&gt;=80){label.textContent='Good Operational Readiness';label.classList.add('score-good');}
+else if(pct&gt;=50){label.textContent='Improvement Opportunities Identified';label.classList.add('score-medium');}
+else{label.textContent='High Exposure to Avoidable Disruption';label.classList.add('score-low');}
+detail.textContent='You answered Yes to '+yesCount+' out of 15 production delay prevention checkpoints. This is a self-assessment, not a statistically validated predictive model.';
+document.getElementById('results').classList.add('show');
+document.getElementById('errorMsg').style.display='none';
+document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+function resetAssessment(){
+answers={};
+var cards=document.querySelectorAll('.question-card');
+cards.forEach(function(c){c.classList.remove('answered');c.querySelector('.btn-yes').classList.remove('active');c.querySelector('.btn-no').classList.remove('active');});
+document.getElementById('progressFill').style.width='0%';
+document.getElementById('progressText').textContent='0 of 15 questions answered';
+document.getElementById('results').classList.remove('show');
+document.getElementById('errorMsg').style.display='none';
+}
+function copySummary(){
+var count=Object.keys(answers).length;
+if(count&lt;15){document.getElementById('errorMsg').style.display='block';return;}
+var yesCount=0;
+for(var i=1;i&lt;=15;i++){if(answers[i]===true)yesCount++;}
+var pct=Math.round((yesCount/15)*100);
+var lines=['Production Delay Prevention Checklist - Assessment Summary','========================'];
+lines.push('Score: '+yesCount+'/15 ('+pct+'%)');
+if(pct&gt;=80){lines.push('Rating: Good Operational Readiness');}
+else if(pct&gt;=50){lines.push('Rating: Improvement Opportunities Identified');}
+else{lines.push('Rating: High Exposure to Avoidable Disruption');}
+lines.push('');
+var groups=['Production Planning','Manpower &amp; Machinery','Inventory &amp; Procurement','Monitoring &amp; Communication'];
+var ranges=[[1,4],[5,8],[9,11],[12,15]];
+for(var g=0;g&lt;groups.length;g++){
+lines.push(groups[g]+':');
+for(var j=ranges[g][0];j&lt;=ranges[g][1];j++){
+lines.push((j===ranges[g][1]?'  ':'')+(answers[j]?'Yes':'No')+' - '+questions[j-1]);
+}
+lines.push('');
+}
+lines.push('Note: This is a self-assessment, not a statistically validated predictive model.');
+lines.push('Factory Intelligence | Production Delay Prevention');
+var text=lines.join('\n');
+navigator.clipboard.writeText(text).then(function(){alert('Assessment summary copied to clipboard!');}).catch(function(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);alert('Assessment summary copied to clipboard!');});
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
